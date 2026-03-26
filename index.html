@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LocalBusinessData Compiler</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b1220;
+      color: white;
+      padding: 20px;
+    }
+    h1 {
+      font-size: 2.5rem;
+    }
+    .card {
+      background: #1a2235;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    input, textarea, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+    }
+    button {
+      background: gold;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .review {
+      border-top: 1px solid #333;
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>LocalBusinessData Compiler</h1>
+
+<div class="card">
+  <h2>Business Info</h2>
+  <p><strong>Name:</strong> <span id="name"></span></p>
+  <p><strong>Phone:</strong> <span id="phone"></span></p>
+  <p><strong>Address:</strong> <span id="address"></span></p>
+  <p><a id="website" href="#" target="_blank">Visit Website</a></p>
+</div>
+
+<div class="card">
+  <h2>About</h2>
+  <p id="about"></p>
+</div>
+
+<div class="card">
+  <h2>Services</h2>
+  <ul id="services"></ul>
+</div>
+
+<div class="card">
+  <h2>Reviews</h2>
+  <div id="reviews"></div>
+
+  <h3>Add Review</h3>
+  <form id="reviewForm">
+    <input name="name" placeholder="Your name" required>
+    <input type="number" name="rating" min="1" max="5" placeholder="Rating" required>
+    <textarea name="text" placeholder="Write review..." required></textarea>
+    <button type="submit">Submit</button>
+  </form>
+</div>
+
+<script>
+const data = {
+  name: "Sweet Crumb",
+  phone: "(614) 555-1234",
+  address: "123 Main St, Columbus, OH",
+  website: "https://example.com",
+  about: "A modern bakery offering fresh pastries, coffee, and catering.",
+  services: ["Pastries", "Coffee", "Custom Cakes", "Catering"],
+  reviews: [
+    {name: "Ava", rating: 5, text: "Amazing pastries!"},
+    {name: "Jordan", rating: 4, text: "Great vibe and coffee."}
+  ]
+};
+
+function render() {
+  document.getElementById("name").textContent = data.name;
+  document.getElementById("phone").textContent = data.phone;
+  document.getElementById("address").textContent = data.address;
+  document.getElementById("website").href = data.website;
+  document.getElementById("about").textContent = data.about;
+
+  const services = document.getElementById("services");
+  services.innerHTML = "";
+  data.services.forEach(s => {
+    const li = document.createElement("li");
+    li.textContent = s;
+    services.appendChild(li);
+  });
+
+  const reviews = document.getElementById("reviews");
+  reviews.innerHTML = "";
+  data.reviews.forEach(r => {
+    const div = document.createElement("div");
+    div.className = "review";
+    div.innerHTML = `<strong>${r.name}</strong> (${r.rating}★)<br>${r.text}`;
+    reviews.appendChild(div);
+  });
+}
+
+document.getElementById("reviewForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const form = new FormData(e.target);
+  data.reviews.push({
+    name: form.get("name"),
+    rating: form.get("rating"),
+    text: form.get("text")
+  });
+  render();
+  e.target.reset();
+});
+
+render();
+</script>
+
+</body>
+</html>
